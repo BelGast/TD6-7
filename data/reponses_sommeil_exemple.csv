@@ -1,0 +1,5 @@
+nom,prenom,age,sexe,email,commentaire,heures_sommeil,reveils,who5_1,who5_2,who5_4,fatigue_diurne,cafe_soir
+Dupont,Jean,28,M,jean.dupont@example.com,Jean dort bien en semaine.,7.5,1,La plupart du temps,La plupart du temps,Plus de la moitié du temps,Rarement,Jamais
+Martin,Claire,22,F,claire.martin@example.com,Claire est souvent fatiguée le matin.,6,2,De temps en temps,Moins de la moitié du temps,De temps en temps,Souvent,1 à 2 fois par semaine
+Bernard,Luc,41,M,luc.bernard@example.com,RAS pour luc.bernard@example.com.,8,0,Tout le temps,La plupart du temps,Tout le temps,Jamais,Jamais
+Petit,Sophie,54,F,sophie.petit@example.com,Réveils fréquents cette semaine.,5.5,3,Moins de la moitié du temps,De temps en temps,Jamais,Tous les jours,3 à 5 fois par semaine
