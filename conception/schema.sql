@@ -3,6 +3,7 @@
 
 PRAGMA foreign_keys = ON;
 
+-- Chercheurs / administrateurs propriétaires des questionnaires
 CREATE TABLE IF NOT EXISTS utilisateur (
     id_utilisateur INTEGER PRIMARY KEY AUTOINCREMENT,
     nom            TEXT NOT NULL UNIQUE,
@@ -11,6 +12,7 @@ CREATE TABLE IF NOT EXISTS utilisateur (
     rôle           TEXT NOT NULL DEFAULT 'chercheur'
 );
 
+-- Définition générale d'un questionnaire (titre, visibilité, créateur)
 CREATE TABLE IF NOT EXISTS questionnaire (
     id_questionnaire INTEGER PRIMARY KEY AUTOINCREMENT,
     titre            TEXT NOT NULL UNIQUE,
@@ -20,6 +22,7 @@ CREATE TABLE IF NOT EXISTS questionnaire (
     FOREIGN KEY (id_utilisateur) REFERENCES utilisateur(id_utilisateur)
 );
 
+-- Questions rattachées à un questionnaire (numériques avec min/max ou QCM)
 CREATE TABLE IF NOT EXISTS question (
     id_question      INTEGER PRIMARY KEY AUTOINCREMENT,
     libellé          TEXT NOT NULL,
@@ -32,12 +35,14 @@ CREATE TABLE IF NOT EXISTS question (
     FOREIGN KEY (id_questionnaire) REFERENCES questionnaire(id_questionnaire) ON DELETE CASCADE
 );
 
+-- Banque de modalités possibles (libellé + score associé) pour les QCM
 CREATE TABLE IF NOT EXISTS valeur (
     libellé TEXT NOT NULL,
     score   REAL NOT NULL,
     PRIMARY KEY (libellé, score)
 );
 
+-- Table d'association entre une question à choix multiple et ses valeurs possibles
 CREATE TABLE IF NOT EXISTS question_valeur (
     id_question    INTEGER NOT NULL,
     valeur_libellé TEXT NOT NULL,
@@ -47,6 +52,7 @@ CREATE TABLE IF NOT EXISTS question_valeur (
     FOREIGN KEY (valeur_libellé, valeur_score) REFERENCES valeur(libellé, score) ON DELETE CASCADE
 );
 
+-- Participants anonymisés ayant répondu à un questionnaire (aucune donnée nominative stockée)
 CREATE TABLE IF NOT EXISTS participant (
     id_participant   INTEGER PRIMARY KEY AUTOINCREMENT,
     age              INTEGER,
@@ -59,6 +65,7 @@ CREATE TABLE IF NOT EXISTS participant (
     FOREIGN KEY (id_utilisateur) REFERENCES utilisateur(id_utilisateur)
 );
 
+-- Réponses détaillées par participant et par question
 CREATE TABLE IF NOT EXISTS repond (
     id_participant INTEGER NOT NULL,
     id_question    INTEGER NOT NULL,

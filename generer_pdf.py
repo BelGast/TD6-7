@@ -1,3 +1,5 @@
+"""Point d'entrée CLI pour générer un questionnaire PDF imprimable (depuis JSON ou SQLite)."""
+
 import argparse
 import os
 import sys
@@ -6,9 +8,11 @@ from src.pdf_questionnaire import generer_pdf_depuis_db, generer_pdf_depuis_json
 
 
 def main() -> None:
+    """Analyse les arguments CLI et déclenche la génération du PDF papier."""
     parser = argparse.ArgumentParser(
         description="Génère un questionnaire PDF prêt à imprimer depuis un fichier JSON ou la base SQLite."
     )
+    # L'utilisateur doit choisir exactement une source : --json ou --id
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument(
         "--json",
@@ -38,6 +42,7 @@ def main() -> None:
 
     try:
         if args.json_path:
+            # Nom de sortie par défaut basé sur le nom du fichier JSON
             if args.output_path:
                 sortie = args.output_path
             else:
@@ -45,6 +50,7 @@ def main() -> None:
                 sortie = f"{nom_base}_papier.pdf"
             chemin_cree = generer_pdf_depuis_json(args.json_path, sortie)
         else:
+            # Nom de sortie par défaut basé sur l'identifiant du questionnaire en base
             sortie = args.output_path or f"questionnaire_{args.id_questionnaire}_papier.pdf"
             chemin_cree = generer_pdf_depuis_db(args.id_questionnaire, sortie, db_path=args.db_path)
 

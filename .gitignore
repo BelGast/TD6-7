@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# OpenStudy generated files
+*.db
+reponses_anonymisees_scorees.csv
+
